@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <label class="language" for="language"><span data-i18n="language">Language</span>
+    <select id="language"><option value="en">English</option><option value="vi">Tiếng Việt</option></select>
+  </label>
+  <button id="show-alarm" class="primary alarm-banner" data-i18n="showAlarm" hidden>Show ringing alarms</button>
+  <div class="tabs">
+    <button class="tab active" data-mode="countdown" data-i18n="countdown">Countdown</button>
+    <button class="tab" data-mode="time" data-i18n="time">At a time</button>
+  </div>
+
+  <div id="countdown-box">
+    <div class="presets">
+      <button class="preset" data-min="5">5 min</button>
+      <button class="preset" data-min="15">15 min</button>
+      <button class="preset" data-min="25">25 min</button>
+      <button class="preset" data-min="60">60 min</button>
+    </div>
+    <input id="minutes" type="number" min="1" step="1" data-placeholder="minutes" placeholder="Minutes (e.g. 15)">
+  </div>
+
+  <div id="time-box" hidden>
+    <input id="clock" type="time">
+  </div>
+
+  <input id="label" type="text" maxlength="80" data-placeholder="label" placeholder="Label (e.g. Drink some water)">
+  <label class="sound"><input id="sound" type="checkbox" checked> <span data-i18n="sound">Play sound</span></label>
+  <div id="error" class="error"></div>
+  <button id="add" class="primary" data-i18n="add">Set alarm</button>
+
+  <p class="hint" data-i18n="soundHint"></p>
+  <h3 data-i18n="active">Active alarms</h3>
+  <ul id="list"></ul>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

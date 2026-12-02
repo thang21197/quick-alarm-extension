@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.chrome-dev-profile/
+web-ext-artifacts/
+yarn-error.log
+.DS_Store

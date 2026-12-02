@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff8ee; color: #26221d; font: 15px system-ui, sans-serif; }
+main { max-width: 520px; margin: auto; padding: 28px 24px; text-align: center; }
+.bell { font-size: 48px; animation: ring 1.2s ease-in-out 5; }
+.brand { color: #96521d; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+h1 { font-size: 25px; margin: 12px 0; }
+p { line-height: 1.5; }
+ul { list-style: none; padding: 0; text-align: left; }
+li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-bottom: 1px solid #e6d8c7; }
+li span { overflow-wrap: anywhere; }
+button { border: none; border-radius: 10px; padding: 12px 16px; background: #92321e; color: white; font: inherit; font-weight: 600; cursor: pointer; }
+button:focus-visible { outline: 3px solid #1269bf; outline-offset: 3px; }
+li button { flex-shrink: 0; }
+#stop-all { width: 100%; margin-top: 12px; }
+.hint { color: #695c4d; font-size: 13px; }
+#error { color: #a32020; }
+@keyframes ring { 0%, 60%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(-12deg); } 30% { transform: rotate(12deg); } }
+@media (prefers-reduced-motion: reduce) { .bell { animation: none; } }
+
+.bell.stopped { animation: none; }

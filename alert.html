@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quick Alarm</title>
+  <link rel="icon" href="icons/icon128.png">
+  <link rel="stylesheet" href="alert.css">
+</head>
+<body>
+  <main>
+    <div class="bell" aria-hidden="true">⏰</div>
+    <p class="brand">QUICK ALARM &amp; REMINDER</p>
+    <h1 data-i18n="alarmHeading">Your alarm is ringing</h1>
+    <p data-i18n="alarmSource"></p>
+    <ul id="alarms" aria-live="polite"></ul>
+    <button id="stop-all" data-i18n="stopAll">Stop all ringing alarms</button>
+    <p class="hint" data-i18n="closeStops"></p>
+    <p id="error" role="alert"></p>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="alert.js"></script>
+</body>
+</html>

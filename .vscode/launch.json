@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Attach Quick Alarm Chrome",
+      "type": "chrome",
+      "request": "attach",
+      "address": "127.0.0.1",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}",
+      "urlFilter": "chrome-extension://*/*",
+      "pathMapping": {
+        "/": "${workspaceFolder}"
+      },
+      "sourceMaps": false,
+      "timeout": 30000
+    }
+  ]
+}

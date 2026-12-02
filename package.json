@@ -1,0 +1,16 @@
+{
+  "name": "quick-alarm",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs && web-ext build --source-dir dist --artifacts-dir web-ext-artifacts --filename quick-alarm-{version}.zip --overwrite-dest --no-config-discovery",
+    "dev": "web-ext run --target chromium --config web-ext.config.cjs --no-config-discovery",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "yarn@1.22.22",
+  "devDependencies": {
+    "web-ext": "^10.8.0"
+  }
+}
