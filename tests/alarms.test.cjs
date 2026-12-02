@@ -5,12 +5,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const source = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 const event = () => ({ addListener(fn) { this.listener = fn; } });
-async function worker(initial = {}) {
+async function worker(initial = {}, existingAlarms = []) {
   let state = structuredClone(initial);
   let offscreen = false;
   const notifications = [];
   const audio = [];
-  const scheduled = new Map();
+  const scheduled = new Map(existingAlarms);
+  const created = [];
   const session = {};
   const windows = new Map();
   const attention = [];
@@ -38,7 +39,12 @@ async function worker(initial = {}) {
     },
     offscreen: { async createDocument() { assert.equal(offscreen, false); offscreen = true; } },
     action: { async setTitle() {}, async setBadgeText() {}, async setBadgeBackgroundColor() {} },
-    alarms: { onAlarm: event(), async create(id, data) { scheduled.set(id, data); }, async clear(id) { scheduled.delete(id); } },
+    alarms: {
+      onAlarm: event(),
+      async get(id) { return scheduled.get(id); },
+      async create(id, data) { created.push(id); scheduled.set(id, data); },
+      async clear(id) { scheduled.delete(id); }
+    },
     notifications: {
       onClicked: event(), onClosed: event(), onButtonClicked: event(),
       async create(id, data) { notifications.push({ id, ...data }); }, async clear() {}
@@ -52,7 +58,7 @@ async function worker(initial = {}) {
   const request = message => new Promise(resolve => chrome.runtime.onMessage.listener(
     { target: 'background', ...message }, { id: 'test' }, resolve
   ));
-  return { chrome, state, notifications, audio, scheduled, idle, request, windows, attention };
+  return { chrome, state, notifications, audio, scheduled, created, idle, request, windows, attention };
 }
 const alarm = (id, sound = true) => ({ id, sound, label: '', when: Date.now() + 60_000 });
 
@@ -100,6 +106,32 @@ test('restore resumes ringing, handles overdue alarms, and schedules future alar
   assert.equal(w.state.alarms.alarm_due.ringing, true);
   assert.ok(w.scheduled.has('alarm_future'));
   assert.equal(w.audio.at(-1), true);
+});
+
+test('restore preserves existing schedules and only recreates missing alarms', async () => {
+  const existing = alarm('alarm_existing');
+  const missing = alarm('alarm_missing');
+  const savedSchedule = { name: existing.id, scheduledTime: existing.when };
+  const w = await worker({ alarms: {
+    [existing.id]: existing,
+    [missing.id]: missing
+  } }, [[existing.id, savedSchedule]]);
+
+  assert.deepEqual(w.created, [missing.id]);
+  assert.equal(w.scheduled.get(existing.id), savedSchedule);
+  assert.equal(w.scheduled.get(missing.id).when, missing.when);
+
+  // Startup and install can trigger recovery again after worker initialization.
+  w.chrome.runtime.onStartup.listener();
+  w.chrome.runtime.onInstalled.listener();
+  await w.idle();
+  assert.deepEqual(w.created, [missing.id]);
+
+  w.scheduled.delete(existing.id);
+  w.chrome.runtime.onStartup.listener();
+  await w.idle();
+  assert.deepEqual(w.created, [missing.id, existing.id]);
+  assert.equal(w.scheduled.get(existing.id).when, existing.when);
 });
 
 test('notification failure does not prevent alarm audio or dismissal', async () => {

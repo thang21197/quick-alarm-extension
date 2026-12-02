@@ -160,7 +160,10 @@ async function restore(showWindow = false) {
   for (const item of Object.values(alarms)) {
     if (item.ringing) continue;
     if (item.when <= Date.now()) await ring(item.id);
-    else await chrome.alarms.create(item.id, { when: item.when });
+    else if (!(await chrome.alarms.get(item.id))) {
+      // Chrome may retain this schedule across worker restarts. Preserve it.
+      await chrome.alarms.create(item.id, { when: item.when });
+    }
   }
   if (showWindow && Object.values(await getAlarms()).some(item => item.ringing)) {
     try { await showAlertWindow(); } catch (error) { console.error('Alarm window failed:', error); }

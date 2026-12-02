@@ -4,6 +4,8 @@ A Manifest V3 Chrome extension built with vanilla HTML, CSS, and JavaScript.
 The build copies runtime files and creates a ZIP archive without a bundler,
 framework, or JavaScript transformation.
 
+Requires Chrome 120 or later, as declared in `manifest.json`.
+
 ## Build for manual installation or release
 
 ```sh

@@ -10,6 +10,7 @@ module.exports = {
     'tests/**',
     'scripts/**',
     'dist/**',
+    'docs/**',
   ],
   run: {
     target: ['chromium'],
@@ -30,6 +31,7 @@ module.exports = {
       '**/web-ext-artifacts/**',
       '**/dist/**',
       '**/scripts/**',
+      '**/docs/**',
     ],
   },
 };

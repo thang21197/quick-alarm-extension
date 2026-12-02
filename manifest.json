@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "minimum_chrome_version": "120",
   "name": "Quick Alarm & Reminder",
   "version": "1.0.0",
   "description": "Set countdown timers and alarms right in your browser.",
