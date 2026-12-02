@@ -62,6 +62,57 @@ async function worker(initial = {}, existingAlarms = []) {
 }
 const alarm = (id, sound = true) => ({ id, sound, label: '', when: Date.now() + 60_000 });
 
+test('completed alert closes after 6 seconds and cancels closing for a new ringing alarm', async () => {
+  let settings = { alarms: { alarm_a: { ringing: true } }, language: 'en' };
+  let timer, closes = 0;
+  const element = () => ({
+    addEventListener() {}, replaceChildren() {}, append() {}, appendChild() {},
+    classList: { toggle() {} }
+  });
+  const elements = new Map();
+  const getElement = key => {
+    if (!elements.has(key)) elements.set(key, element());
+    return elements.get(key);
+  };
+  const context = vm.createContext({
+    chrome: { storage: {
+      local: { async get() { return settings; } }, onChanged: event()
+    } },
+    document: {
+      documentElement: {}, getElementById: getElement, querySelector: getElement,
+      querySelectorAll: () => [], createElement: element
+    },
+    window: { close() { closes++; } },
+    setTimeout(fn, ms) { timer = { fn, ms }; return timer; },
+    clearTimeout() { timer = undefined; }
+  });
+  vm.runInContext(source('i18n.js'), context);
+  vm.runInContext(source('alert.js'), context);
+  await vm.runInContext('render()', context);
+  assert.equal(timer, undefined);
+
+  settings.alarms = {};
+  await vm.runInContext('render()', context);
+  assert.equal(timer.ms, 6000);
+  assert.equal(closes, 0);
+  const originalTimer = timer;
+  settings.language = 'vi';
+  await vm.runInContext('render()', context);
+  assert.equal(timer, originalTimer, 'rerender does not restart the countdown');
+  assert.match(getElement('.hint').textContent, /6 giây/);
+
+  settings.alarms = { alarm_b: { ringing: true } };
+  await vm.runInContext('render()', context);
+  assert.equal(timer, undefined);
+  assert.equal(closes, 0);
+
+  settings.alarms = {};
+  await vm.runInContext('render()', context);
+  assert.equal(timer.ms, 6000);
+  timer.fn();
+  assert.equal(closes, 1);
+});
+
 test('concurrent alarm additions survive; ringing stays until explicitly stopped', async () => {
   const w = await worker();
   const results = await Promise.all(['alarm_a', 'alarm_b'].map(id => w.request({ type: 'add', item: alarm(id) })));

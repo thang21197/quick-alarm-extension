@@ -3,6 +3,7 @@ const path = require('node:path');
 module.exports = {
   sourceDir: __dirname,
   ignoreFiles: [
+    'assets/**',
     'package.json',
     'yarn.lock',
     'README.md',

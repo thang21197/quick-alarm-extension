@@ -156,6 +156,7 @@ An arriving alarm brings its window to the front and restores it if minimized,
 so the reminder and stop controls are visible. **Show ringing alarms** also
 brings that window to the front. Clicking **Stop** or **Stop all ringing alarms**
 stops the sound, clears the attention request, and leaves the window showing
-**All alarms stopped**. Keeping the completed view open avoids automatically
-closing it and bringing another Chrome window to the front. If you close the
-window with X, the operating system decides which window receives focus next.
+**All alarms stopped**. The completed view closes automatically after 6 seconds,
+or you can close it sooner with X. If another alarm starts ringing during those
+6 seconds, automatic closing is canceled so the new reminder stays visible.
+When the window closes, the operating system decides which window receives focus next.

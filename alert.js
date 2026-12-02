@@ -1,5 +1,7 @@
 let language = 'en';
 let revision = 0;
+let closeTimer;
+const AUTO_CLOSE_DELAY = 6000;
 const t = key => translate(language, key);
 async function dismiss(type, id) {
   try {
@@ -18,6 +20,12 @@ async function render() {
   document.documentElement.lang = language;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   const alarms = Object.values(settings.alarms || {}).filter(item => item.ringing);
+  if (alarms.length) {
+    clearTimeout(closeTimer);
+    closeTimer = undefined;
+  } else if (closeTimer === undefined) {
+    closeTimer = setTimeout(() => window.close(), AUTO_CLOSE_DELAY);
+  }
   document.title = alarms.length ? `⏰ ${t('alarmTitle')}` : t('allStopped');
   document.getElementById('stop-all').hidden = !alarms.length;
   document.querySelector('.bell').classList.toggle('stopped', !alarms.length);

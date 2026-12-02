@@ -1,0 +1,5 @@
+Generated with the built-in image_gen tool; transparent_background: true.
+
+Use case: logo-brand. Create a new polished, lively Chrome extension icon for Quick Alarm & Reminder. A single friendly modern alarm clock, front facing, clean bold silhouette, vibrant blue rounded body, warm coral-orange twin bells and small feet, ivory clock face, thick dark navy hands set to ten past ten, subtle dimensional highlights with soft clay-like 3D depth but crisp simple shapes readable at 16px. Centered square composition, clock fills about 82% of canvas, symmetrical balanced silhouette. Truly transparent background outside the clock. No text, no numbers, no tiny ticks, no extra objects, no enclosing app tile, no watermark, no checkerboard drawn into image. Professional distinctive app icon, energetic and approachable. Save generated image for project use.
+
+Runtime PNG sizes exported with macOS sips. The master image is excluded from the release build.
